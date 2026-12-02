@@ -6,11 +6,6 @@
     xmlns:controls="using:ClearDrive.App.Controls"
     Title="ClearDrive">
 
-    <!-- Preferred Windows 11 System Backdrop (managed dynamically by ThemeService with graceful fallback) -->
-    <Window.SystemBackdrop>
-        <MicaBackdrop Kind="BaseAlt" />
-    </Window.SystemBackdrop>
-
     <Grid x:Name="RootShellGrid" Background="Transparent">
         <!-- Solid opaque fallback canvas shown when transparency is disabled or unsupported -->
         <Grid

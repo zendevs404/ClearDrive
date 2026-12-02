@@ -8,9 +8,9 @@
             <VisualStateGroup x:Name="VariantStates">
                 <VisualState x:Name="Primary">
                     <VisualState.Setters>
-                        <Setter Target="ActionButton.Background" Value="{ThemeResource GlassPrimaryButtonGradientBrush}" />
+                        <Setter Target="ActionButton.Background" Value="{ThemeResource AppPrimaryAccentBrush}" />
                         <Setter Target="ActionButton.Foreground" Value="{ThemeResource AppOnAccentTextBrush}" />
-                        <Setter Target="ActionButton.BorderBrush" Value="{ThemeResource GlassSpecularRimBrush}" />
+                        <Setter Target="ActionButton.BorderBrush" Value="{ThemeResource AppPrimaryAccentBorderBrush}" />
                     </VisualState.Setters>
                 </VisualState>
                 <VisualState x:Name="Secondary">

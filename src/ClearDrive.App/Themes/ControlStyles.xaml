@@ -2,6 +2,11 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="ms-appx:///Themes/Typography.xaml" />
+        <ResourceDictionary Source="ms-appx:///Themes/GlassMaterials.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
     <!-- Shared Glass Pill Tag Container -->
     <Style x:Key="GlassInfoPillBorderStyle" TargetType="Border">
         <Setter Property="Background" Value="{ThemeResource GlassPillBrush}" />
@@ -11,11 +16,11 @@
         <Setter Property="Padding" Value="12,6" />
     </Style>
 
-    <!-- Primary Liquid Glass Accent Button -->
+    <!-- Primary Liquid Glass Accent Button (uses SolidColorBrush for WinUI 3 Button BrushTransition compatibility) -->
     <Style x:Key="GlassPrimaryButtonStyle" TargetType="Button">
-        <Setter Property="Background" Value="{ThemeResource GlassPrimaryButtonGradientBrush}" />
+        <Setter Property="Background" Value="{ThemeResource AppPrimaryAccentBrush}" />
         <Setter Property="Foreground" Value="{ThemeResource AppOnAccentTextBrush}" />
-        <Setter Property="BorderBrush" Value="{ThemeResource GlassSpecularRimBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource AppPrimaryAccentBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="{StaticResource GlassButtonCornerRadius}" />
         <Setter Property="Padding" Value="18,10" />

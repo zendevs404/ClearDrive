@@ -8,10 +8,6 @@
         PointerEntered="OnPointerEntered"
         PointerExited="OnPointerExited"
         Translation="0,0,0">
-        <Grid.TranslationTransition>
-            <Vector3Transition Duration="0:0:0.18" />
-        </Grid.TranslationTransition>
-
         <VisualStateManager.VisualStateGroups>
             <VisualStateGroup x:Name="ElevationStates">
                 <VisualState x:Name="Standard">
@@ -46,15 +42,15 @@
             </VisualStateGroup>
         </VisualStateManager.VisualStateGroups>
 
-        <!-- Frosted glass base container -->
+        <Grid.TranslationTransition>
+            <Vector3Transition Duration="0:0:0.18" />
+        </Grid.TranslationTransition>
+
+        <!-- Frosted glass base container (no BrushTransition: WinUI 3 BrushTransition only supports SolidColorBrush) -->
         <Border
             x:Name="SurfaceBorder"
             Background="{ThemeResource GlassCardBrush}"
             CornerRadius="{x:Bind CardCornerRadius, Mode=OneWay}">
-            <Border.BackgroundTransition>
-                <BrushTransition Duration="0:0:0.20" />
-            </Border.BackgroundTransition>
-
             <Grid>
                 <!-- Subtle top specular reflection simulating liquid glass curvature -->
                 <Border

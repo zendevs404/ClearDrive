@@ -60,10 +60,6 @@
                 BorderThickness="1"
                 CornerRadius="{StaticResource GlassNavItemCornerRadius}"
                 Padding="12,10">
-                <Border.BackgroundTransition>
-                    <BrushTransition Duration="0:0:0.16" />
-                </Border.BackgroundTransition>
-
                 <Grid ColumnSpacing="11">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />

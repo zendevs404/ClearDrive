@@ -63,11 +63,7 @@
                 HorizontalAlignment="Left"
                 Width="0"
                 Background="{ThemeResource StorageBarFillGradientBrush}"
-                CornerRadius="999">
-                <Border.BackgroundTransition>
-                    <BrushTransition Duration="0:0:0.22" />
-                </Border.BackgroundTransition>
-            </Border>
+                CornerRadius="999" />
         </Border>
     </Grid>
 </UserControl>

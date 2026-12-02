@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using ClearDrive.App.Navigation;
 using ClearDrive.App.Services;
 using ClearDrive.App.ViewModels;
@@ -28,7 +29,6 @@ public sealed partial class MainWindow : Window
         InitializeComponent();
 
         ConfigureWindowChrome();
-        ConfigureSidebarShadow();
 
         _themeService.AttachWindow(this, RootShellGrid);
         _themeService.AppearanceChanged += (_, _) => UpdateTransparencyVisualState();
@@ -42,7 +42,7 @@ public sealed partial class MainWindow : Window
         _navigationService.AttachFrame(ContentFrame);
         _navigationService.NavigateTo(NavigationDestination.Dashboard);
 
-        // Kick off non-blocking startup drive discovery after first frame layout completes.
+        // Attach ThemeShadow receiver and start non-blocking drive discovery once the visual tree is loaded.
         RootShellGrid.Loaded += OnShellLoaded;
     }
 
@@ -51,6 +51,7 @@ public sealed partial class MainWindow : Window
     private void OnShellLoaded(object sender, RoutedEventArgs e)
     {
         RootShellGrid.Loaded -= OnShellLoaded;
+        ConfigureSidebarShadow();
         _ = _driveInventoryStore.EnsureInitializedAsync();
     }
 
@@ -74,8 +75,18 @@ public sealed partial class MainWindow : Window
 
     private void ConfigureSidebarShadow()
     {
-        // Attach the non-ancestor sibling receiver so ThemeShadow renders cleanly without ancestor-cycle errors.
-        SidebarShadow.Receivers.Add(ShadowReceiverGrid);
+        try
+        {
+            // Attach the non-ancestor sibling receiver after visual tree load so ThemeShadow renders cleanly.
+            if (!SidebarShadow.Receivers.Contains(ShadowReceiverGrid))
+            {
+                SidebarShadow.Receivers.Add(ShadowReceiverGrid);
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"[ClearDrive] Sidebar ThemeShadow initialization skipped: {ex.Message}");
+        }
     }
 
     private void UpdateTransparencyVisualState()

@@ -4,27 +4,29 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:ClearDrive.App.Controls">
 
-    <controls:GlassCard IsElevated="True" CardPadding="24">
-        <Grid RowSpacing="20">
-            <VisualStateManager.VisualStateGroups>
-                <VisualStateGroup x:Name="HealthStates">
-                    <VisualState x:Name="Normal">
-                        <VisualState.Setters>
-                            <Setter Target="UsageRing.Foreground" Value="{ThemeResource AppPrimaryAccentBrush}" />
-                        </VisualState.Setters>
-                    </VisualState>
-                    <VisualState x:Name="Low">
-                        <VisualState.Setters>
-                            <Setter Target="UsageRing.Foreground" Value="{ThemeResource StatusWarningDotBrush}" />
-                        </VisualState.Setters>
-                    </VisualState>
-                    <VisualState x:Name="Critical">
-                        <VisualState.Setters>
-                            <Setter Target="UsageRing.Foreground" Value="{ThemeResource StatusErrorDotBrush}" />
-                        </VisualState.Setters>
-                    </VisualState>
-                </VisualStateGroup>
-            </VisualStateManager.VisualStateGroups>
+    <Grid>
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="HealthStates">
+                <VisualState x:Name="Normal">
+                    <VisualState.Setters>
+                        <Setter Target="UsageRing.Foreground" Value="{ThemeResource AppPrimaryAccentBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Low">
+                    <VisualState.Setters>
+                        <Setter Target="UsageRing.Foreground" Value="{ThemeResource StatusWarningDotBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Critical">
+                    <VisualState.Setters>
+                        <Setter Target="UsageRing.Foreground" Value="{ThemeResource StatusErrorDotBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <controls:GlassCard IsElevated="True" CardPadding="24">
+            <Grid RowSpacing="20">
 
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
@@ -236,5 +238,6 @@
                 </Grid>
             </Border>
         </Grid>
-    </controls:GlassCard>
+        </controls:GlassCard>
+    </Grid>
 </UserControl>
