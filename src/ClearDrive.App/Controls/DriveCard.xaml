@@ -1,0 +1,189 @@
+<UserControl
+    x:Class="ClearDrive.App.Controls.DriveCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:ClearDrive.App.Controls">
+
+    <Grid>
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="SelectionHighlightStates">
+                <VisualState x:Name="Unselected">
+                    <VisualState.Setters>
+                        <Setter Target="SelectionAccentOutline.Opacity" Value="0" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Selected">
+                    <VisualState.Setters>
+                        <Setter Target="SelectionAccentOutline.Opacity" Value="1" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <controls:GlassCard IsInteractive="True" CardPadding="20">
+            <Grid RowSpacing="14">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Drive Header -->
+                <Grid Grid.Row="0" ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border
+                        Grid.Column="0"
+                        Width="42"
+                        Height="42"
+                        CornerRadius="12"
+                        Background="{ThemeResource GlassIconWellBrush}"
+                        BorderBrush="{ThemeResource AppPrimaryAccentBorderBrush}"
+                        BorderThickness="1">
+                        <FontIcon
+                            Glyph="{x:Bind IconGlyph, Mode=OneWay}"
+                            FontSize="18"
+                            Foreground="{ThemeResource AppPrimaryAccentBrush}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center" />
+                    </Border>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock
+                                Grid.Column="0"
+                                Text="{x:Bind VolumeName, Mode=OneWay}"
+                                Style="{StaticResource CardTitleTextStyle}"
+                                ToolTipService.ToolTip="{x:Bind VolumeName, Mode=OneWay}" />
+
+                            <Border
+                                Grid.Column="1"
+                                Background="{ThemeResource GlassPillBrush}"
+                                BorderBrush="{ThemeResource GlassBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="6,1"
+                                VerticalAlignment="Center">
+                                <TextBlock
+                                    Text="{x:Bind DriveLetter, Mode=OneWay}"
+                                    Style="{StaticResource BadgeTextStyle}"
+                                    Foreground="{ThemeResource AppPrimaryTextBrush}" />
+                            </Border>
+                        </Grid>
+
+                        <TextBlock
+                            Text="{x:Bind MetadataSummary, Mode=OneWay}"
+                            Style="{StaticResource CaptionMutedTextStyle}"
+                            TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+
+                    <controls:StatusBadge
+                        Grid.Column="2"
+                        Text="{x:Bind StatusBadgeText, Mode=OneWay}"
+                        Tone="{x:Bind StatusBadgeToneValue, Mode=OneWay}"
+                        VerticalAlignment="Center" />
+
+                    <CheckBox
+                        x:Name="DriveSelectCheckBox"
+                        Grid.Column="3"
+                        MinWidth="0"
+                        Padding="0"
+                        VerticalAlignment="Center"
+                        IsChecked="{x:Bind IsSelected, Mode=TwoWay}"
+                        IsEnabled="{x:Bind IsReady, Mode=OneWay}"
+                        Visibility="{x:Bind SelectionCheckBoxVisibility, Mode=OneWay}" />
+                </Grid>
+
+                <!-- Semantic Usage Bar -->
+                <controls:StorageUsageBar
+                    Grid.Row="1"
+                    Label="{x:Bind UsageBarLabel, Mode=OneWay}"
+                    ShowHeader="True"
+                    BarHeight="8"
+                    HasData="{x:Bind IsReady, Mode=OneWay}"
+                    Percentage="{x:Bind UtilizationPercentage, Mode=OneWay}"
+                    HealthState="{x:Bind HealthState, Mode=OneWay}" />
+
+                <!-- Tabular Capacity Breakdown: Total, Used, Free -->
+                <Grid Grid.Row="2" ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Spacing="2">
+                        <TextBlock Text="Total" Style="{StaticResource CaptionMutedTextStyle}" />
+                        <TextBlock
+                            Text="{x:Bind TotalCapacityText, Mode=OneWay}"
+                            Style="{StaticResource BodyStrongTextStyle}"
+                            Typography.NumeralAlignment="Tabular" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Spacing="2">
+                        <TextBlock Text="Used" Style="{StaticResource CaptionMutedTextStyle}" />
+                        <TextBlock
+                            Text="{x:Bind UsedCapacityText, Mode=OneWay}"
+                            Style="{StaticResource BodyStrongTextStyle}"
+                            Typography.NumeralAlignment="Tabular" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Spacing="2">
+                        <TextBlock Text="Free" Style="{StaticResource CaptionMutedTextStyle}" />
+                        <TextBlock
+                            Text="{x:Bind FreeSpaceText, Mode=OneWay}"
+                            Style="{StaticResource BodyStrongTextStyle}"
+                            Typography.NumeralAlignment="Tabular" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- Low / Critical Storage Informational Warning Banner (icon + label, never color alone) -->
+                <Border
+                    Grid.Row="3"
+                    Background="{ThemeResource StatusWarningBackgroundBrush}"
+                    BorderBrush="{ThemeResource StatusWarningBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="10,6"
+                    Visibility="{x:Bind LowSpaceBannerVisibility, Mode=OneWay}">
+                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <FontIcon
+                            Glyph="&#xE7BA;"
+                            FontSize="13"
+                            Foreground="{ThemeResource StatusWarningDotBrush}"
+                            VerticalAlignment="Center" />
+                        <TextBlock
+                            Text="{x:Bind LowSpaceBannerText, Mode=OneWay}"
+                            Style="{StaticResource CaptionMutedTextStyle}"
+                            Foreground="{ThemeResource StatusWarningForegroundBrush}"
+                            VerticalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </controls:GlassCard>
+
+        <!-- Restrained luminous accent border indicating selected state -->
+        <Border
+            x:Name="SelectionAccentOutline"
+            BorderBrush="{ThemeResource AppPrimaryAccentBorderBrush}"
+            BorderThickness="1.5"
+            CornerRadius="{StaticResource GlassCardCornerRadius}"
+            Opacity="0"
+            IsHitTestVisible="False">
+            <Border.OpacityTransition>
+                <ScalarTransition Duration="0:0:0.18" />
+            </Border.OpacityTransition>
+        </Border>
+    </Grid>
+</UserControl>

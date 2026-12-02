@@ -1,0 +1,83 @@
+<UserControl
+    x:Class="ClearDrive.App.Controls.GlassCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid
+        x:Name="CardRoot"
+        PointerEntered="OnPointerEntered"
+        PointerExited="OnPointerExited"
+        Translation="0,0,0">
+        <Grid.TranslationTransition>
+            <Vector3Transition Duration="0:0:0.18" />
+        </Grid.TranslationTransition>
+
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="ElevationStates">
+                <VisualState x:Name="Standard">
+                    <VisualState.Setters>
+                        <Setter Target="SurfaceBorder.Background" Value="{ThemeResource GlassCardBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Elevated">
+                    <VisualState.Setters>
+                        <Setter Target="SurfaceBorder.Background" Value="{ThemeResource GlassCardElevatedBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="OpaqueFallback">
+                    <VisualState.Setters>
+                        <Setter Target="SurfaceBorder.Background" Value="{ThemeResource GlassCardOpaqueBrush}" />
+                        <Setter Target="TopSheenLayer.Opacity" Value="0" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+
+            <VisualStateGroup x:Name="HoverStates">
+                <VisualState x:Name="Rest">
+                    <VisualState.Setters>
+                        <Setter Target="OuterRimBorder.BorderBrush" Value="{ThemeResource GlassSpecularRimBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Hovered">
+                    <VisualState.Setters>
+                        <Setter Target="OuterRimBorder.BorderBrush" Value="{ThemeResource GlassBorderHoverBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <!-- Frosted glass base container -->
+        <Border
+            x:Name="SurfaceBorder"
+            Background="{ThemeResource GlassCardBrush}"
+            CornerRadius="{x:Bind CardCornerRadius, Mode=OneWay}">
+            <Border.BackgroundTransition>
+                <BrushTransition Duration="0:0:0.20" />
+            </Border.BackgroundTransition>
+
+            <Grid>
+                <!-- Subtle top specular reflection simulating liquid glass curvature -->
+                <Border
+                    x:Name="TopSheenLayer"
+                    Height="56"
+                    VerticalAlignment="Top"
+                    Background="{ThemeResource GlassTopSheenBrush}"
+                    CornerRadius="{x:Bind CardCornerRadius, Mode=OneWay}"
+                    IsHitTestVisible="False" />
+
+                <!-- Card content slot -->
+                <ContentPresenter
+                    Content="{x:Bind CardContent, Mode=OneWay}"
+                    Padding="{x:Bind CardPadding, Mode=OneWay}" />
+
+                <!-- Crisp translucent rim border drawn above sheen -->
+                <Border
+                    x:Name="OuterRimBorder"
+                    BorderBrush="{ThemeResource GlassSpecularRimBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{x:Bind CardCornerRadius, Mode=OneWay}"
+                    IsHitTestVisible="False" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

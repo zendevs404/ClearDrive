@@ -1,0 +1,149 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Shared Geometry & Spacing Tokens -->
+    <CornerRadius x:Key="GlassSidebarCornerRadius">20</CornerRadius>
+    <CornerRadius x:Key="GlassCardCornerRadius">18</CornerRadius>
+    <CornerRadius x:Key="GlassSubCardCornerRadius">14</CornerRadius>
+    <CornerRadius x:Key="GlassButtonCornerRadius">12</CornerRadius>
+    <CornerRadius x:Key="GlassNavItemCornerRadius">12</CornerRadius>
+    <CornerRadius x:Key="GlassPillCornerRadius">999</CornerRadius>
+
+    <Thickness x:Key="GlassBorderThickness">1</Thickness>
+    <Thickness x:Key="GlassCardDefaultPadding">20</Thickness>
+    <Thickness x:Key="GlassHeroCardPadding">24</Thickness>
+
+    <!--
+      Native WinUI 3 In-App AcrylicBrush Materials & Solid Transparency Fallbacks.
+      WinUI 3 automatically falls back to FallbackColor when Windows transparency effects
+      are disabled or Battery Saver is active.
+    -->
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <AcrylicBrush
+                x:Key="GlassSidebarBrush"
+                TintColor="#FCFDFF"
+                TintOpacity="0.62"
+                TintLuminosityOpacity="0.82"
+                FallbackColor="#F8FAFD" />
+
+            <AcrylicBrush
+                x:Key="GlassCardBrush"
+                TintColor="#FFFFFF"
+                TintOpacity="0.68"
+                TintLuminosityOpacity="0.86"
+                FallbackColor="#FAFBFE" />
+
+            <AcrylicBrush
+                x:Key="GlassCardElevatedBrush"
+                TintColor="#FFFFFF"
+                TintOpacity="0.78"
+                TintLuminosityOpacity="0.90"
+                FallbackColor="#FFFFFF" />
+
+            <AcrylicBrush
+                x:Key="GlassNavActiveBrush"
+                TintColor="#EBF2FF"
+                TintOpacity="0.82"
+                TintLuminosityOpacity="0.88"
+                FallbackColor="#E7F0FF" />
+
+            <SolidColorBrush x:Key="GlassNavHoverBrush" Color="#66FFFFFF" />
+            <SolidColorBrush x:Key="GlassPillBrush" Color="#A6FFFFFF" />
+
+            <!-- Explicit solid fallback brushes when user disables transparency preference -->
+            <SolidColorBrush x:Key="GlassSidebarOpaqueBrush" Color="#FAFBFD" />
+            <SolidColorBrush x:Key="GlassCardOpaqueBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="GlassCardElevatedOpaqueBrush" Color="#FFFFFF" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Dark">
+            <AcrylicBrush
+                x:Key="GlassSidebarBrush"
+                TintColor="#171A24"
+                TintOpacity="0.62"
+                TintLuminosityOpacity="0.78"
+                FallbackColor="#161922" />
+
+            <AcrylicBrush
+                x:Key="GlassCardBrush"
+                TintColor="#1B1F2B"
+                TintOpacity="0.64"
+                TintLuminosityOpacity="0.80"
+                FallbackColor="#1A1D27" />
+
+            <AcrylicBrush
+                x:Key="GlassCardElevatedBrush"
+                TintColor="#232838"
+                TintOpacity="0.72"
+                TintLuminosityOpacity="0.85"
+                FallbackColor="#222634" />
+
+            <AcrylicBrush
+                x:Key="GlassNavActiveBrush"
+                TintColor="#2A3854"
+                TintOpacity="0.78"
+                TintLuminosityOpacity="0.84"
+                FallbackColor="#25324B" />
+
+            <SolidColorBrush x:Key="GlassNavHoverBrush" Color="#17FFFFFF" />
+            <SolidColorBrush x:Key="GlassPillBrush" Color="#1CFFFFFF" />
+
+            <!-- Explicit solid fallback brushes when user disables transparency preference -->
+            <SolidColorBrush x:Key="GlassSidebarOpaqueBrush" Color="#161922" />
+            <SolidColorBrush x:Key="GlassCardOpaqueBrush" Color="#1B1E28" />
+            <SolidColorBrush x:Key="GlassCardElevatedOpaqueBrush" Color="#222633" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Default">
+            <AcrylicBrush
+                x:Key="GlassSidebarBrush"
+                TintColor="#171A24"
+                TintOpacity="0.62"
+                TintLuminosityOpacity="0.78"
+                FallbackColor="#161922" />
+
+            <AcrylicBrush
+                x:Key="GlassCardBrush"
+                TintColor="#1B1F2B"
+                TintOpacity="0.64"
+                TintLuminosityOpacity="0.80"
+                FallbackColor="#1A1D27" />
+
+            <AcrylicBrush
+                x:Key="GlassCardElevatedBrush"
+                TintColor="#232838"
+                TintOpacity="0.72"
+                TintLuminosityOpacity="0.85"
+                FallbackColor="#222634" />
+
+            <AcrylicBrush
+                x:Key="GlassNavActiveBrush"
+                TintColor="#2A3854"
+                TintOpacity="0.78"
+                TintLuminosityOpacity="0.84"
+                FallbackColor="#25324B" />
+
+            <SolidColorBrush x:Key="GlassNavHoverBrush" Color="#17FFFFFF" />
+            <SolidColorBrush x:Key="GlassPillBrush" Color="#1CFFFFFF" />
+
+            <SolidColorBrush x:Key="GlassSidebarOpaqueBrush" Color="#161922" />
+            <SolidColorBrush x:Key="GlassCardOpaqueBrush" Color="#1B1E28" />
+            <SolidColorBrush x:Key="GlassCardElevatedOpaqueBrush" Color="#222633" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="GlassSidebarBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="GlassCardBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="GlassCardElevatedBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="GlassNavActiveBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="GlassNavHoverBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="GlassPillBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="GlassSidebarOpaqueBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="GlassCardOpaqueBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="GlassCardElevatedOpaqueBrush" Color="{ThemeResource SystemColorWindowColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+</ResourceDictionary>

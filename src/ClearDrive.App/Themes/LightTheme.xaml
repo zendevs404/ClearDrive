@@ -1,0 +1,108 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Core Light Palette Colors -->
+    <Color x:Key="AppBackgroundColor">#F3F5F9</Color>
+    <Color x:Key="AppCanvasTintColor">#D9F3F5F9</Color>
+    <Color x:Key="AppPrimaryAccentColor">#4C8DFF</Color>
+    <Color x:Key="AppPrimaryAccentHoverColor">#3A7CF5</Color>
+    <Color x:Key="AppPrimaryAccentPressedColor">#2C6CE0</Color>
+    <Color x:Key="AppPrimaryTextColor">#20232B</Color>
+    <Color x:Key="AppSecondaryTextColor">#737987</Color>
+    <Color x:Key="AppTertiaryTextColor">#8E95A4</Color>
+    <Color x:Key="AppOnAccentTextColor">#FFFFFF</Color>
+
+    <Color x:Key="AppSuccessColor">#28A879</Color>
+    <Color x:Key="AppWarningColor">#E9A23B</Color>
+    <Color x:Key="AppErrorColor">#DB5B68</Color>
+
+    <!-- Core Light Brushes -->
+    <SolidColorBrush x:Key="AppBackgroundBrush" Color="{StaticResource AppBackgroundColor}" />
+    <SolidColorBrush x:Key="AppCanvasTintBrush" Color="{StaticResource AppCanvasTintColor}" />
+    <SolidColorBrush x:Key="AppPrimaryAccentBrush" Color="{StaticResource AppPrimaryAccentColor}" />
+    <SolidColorBrush x:Key="AppPrimaryAccentHoverBrush" Color="{StaticResource AppPrimaryAccentHoverColor}" />
+    <SolidColorBrush x:Key="AppPrimaryAccentPressedBrush" Color="{StaticResource AppPrimaryAccentPressedColor}" />
+    <SolidColorBrush x:Key="AppPrimaryAccentSoftBrush" Color="#1A4C8DFF" />
+    <SolidColorBrush x:Key="AppPrimaryAccentBorderBrush" Color="#474C8DFF" />
+
+    <SolidColorBrush x:Key="AppPrimaryTextBrush" Color="{StaticResource AppPrimaryTextColor}" />
+    <SolidColorBrush x:Key="AppSecondaryTextBrush" Color="{StaticResource AppSecondaryTextColor}" />
+    <SolidColorBrush x:Key="AppTertiaryTextBrush" Color="{StaticResource AppTertiaryTextColor}" />
+    <SolidColorBrush x:Key="AppOnAccentTextBrush" Color="{StaticResource AppOnAccentTextColor}" />
+
+    <!-- Semantic Status Brushes -->
+    <SolidColorBrush x:Key="StatusSuccessForegroundBrush" Color="{StaticResource AppSuccessColor}" />
+    <SolidColorBrush x:Key="StatusSuccessBackgroundBrush" Color="#1A28A879" />
+    <SolidColorBrush x:Key="StatusSuccessBorderBrush" Color="#3B28A879" />
+
+    <SolidColorBrush x:Key="StatusWarningForegroundBrush" Color="#B67617" />
+    <SolidColorBrush x:Key="StatusWarningDotBrush" Color="{StaticResource AppWarningColor}" />
+    <SolidColorBrush x:Key="StatusWarningBackgroundBrush" Color="#1FE9A23B" />
+    <SolidColorBrush x:Key="StatusWarningBorderBrush" Color="#45E9A23B" />
+
+    <SolidColorBrush x:Key="StatusErrorForegroundBrush" Color="#C23F4D" />
+    <SolidColorBrush x:Key="StatusErrorDotBrush" Color="{StaticResource AppErrorColor}" />
+    <SolidColorBrush x:Key="StatusErrorBackgroundBrush" Color="#1ADB5B68" />
+    <SolidColorBrush x:Key="StatusErrorBorderBrush" Color="#40DB5B68" />
+
+    <SolidColorBrush x:Key="StatusNeutralForegroundBrush" Color="#565C6B" />
+    <SolidColorBrush x:Key="StatusNeutralDotBrush" Color="#8C93A4" />
+    <SolidColorBrush x:Key="StatusNeutralBackgroundBrush" Color="#1220232B" />
+    <SolidColorBrush x:Key="StatusNeutralBorderBrush" Color="#1F20232B" />
+
+    <!-- Glass Borders, Dividers & Liquid Reflections -->
+    <SolidColorBrush x:Key="GlassBorderBrush" Color="#1F20232B" />
+    <SolidColorBrush x:Key="GlassBorderHoverBrush" Color="#384C8DFF" />
+    <SolidColorBrush x:Key="GlassDividerBrush" Color="#1420232B" />
+    <SolidColorBrush x:Key="GlassTrackBrush" Color="#1420232B" />
+    <SolidColorBrush x:Key="GlassIconWellBrush" Color="#124C8DFF" />
+    <SolidColorBrush x:Key="GlassSubtleSurfaceBrush" Color="#66FFFFFF" />
+    <SolidColorBrush x:Key="GlassSubtleHoverBrush" Color="#99FFFFFF" />
+    <SolidColorBrush x:Key="GlassSubtlePressedBrush" Color="#4DFFFFFF" />
+
+    <!-- Soft ambient light canvas illumination for frosted depth -->
+    <LinearGradientBrush x:Key="CanvasAmbientOverlayBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#38D8E7FF" Offset="0.0" />
+        <GradientStop Color="#14F3F5F9" Offset="0.45" />
+        <GradientStop Color="#29E6EEFF" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- Delicate top-edge specular highlight simulating curved glass edge refraction -->
+    <LinearGradientBrush x:Key="GlassSpecularRimBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#E6FFFFFF" Offset="0.0" />
+        <GradientStop Color="#47FFFFFF" Offset="0.18" />
+        <GradientStop Color="#1A20232B" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GlassTopSheenBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#80FFFFFF" Offset="0.0" />
+        <GradientStop Color="#00FFFFFF" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GlassPrimaryButtonGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#5C98FF" Offset="0.0" />
+        <GradientStop Color="#3D7EF2" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GlassPrimaryButtonHoverGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#4B8BFF" Offset="0.0" />
+        <GradientStop Color="#2F71EA" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="StorageBarFillGradientBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#4C8DFF" Offset="0.0" />
+        <GradientStop Color="#6AA7FF" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="StorageBarWarningFillBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#D98B1E" Offset="0.0" />
+        <GradientStop Color="#F0B54F" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="StorageBarCriticalFillBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#C94250" Offset="0.0" />
+        <GradientStop Color="#EB6E7A" Offset="1.0" />
+    </LinearGradientBrush>
+
+</ResourceDictionary>

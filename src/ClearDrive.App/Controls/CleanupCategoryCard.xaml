@@ -1,0 +1,117 @@
+<UserControl
+    x:Class="ClearDrive.App.Controls.CleanupCategoryCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:ClearDrive.App.Controls">
+
+    <controls:GlassCard IsInteractive="True" CardPadding="18">
+        <Grid RowSpacing="12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Top Icon, Title & Optional Selection Toggle -->
+            <Grid Grid.Row="0" ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Border
+                    Grid.Column="0"
+                    Width="38"
+                    Height="38"
+                    CornerRadius="11"
+                    Background="{ThemeResource GlassIconWellBrush}"
+                    BorderBrush="{ThemeResource AppPrimaryAccentBorderBrush}"
+                    BorderThickness="1">
+                    <FontIcon
+                        Glyph="{x:Bind IconGlyph, Mode=OneWay}"
+                        FontSize="16"
+                        Foreground="{ThemeResource AppPrimaryAccentBrush}"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center" />
+                </Border>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                    <TextBlock
+                        Text="{x:Bind Title, Mode=OneWay}"
+                        Style="{StaticResource CardTitleTextStyle}" />
+                    <TextBlock
+                        Text="{x:Bind EstimatedSizeText, Mode=OneWay}"
+                        Style="{StaticResource CaptionMutedTextStyle}"
+                        Typography.NumeralAlignment="Tabular" />
+                </StackPanel>
+
+                <CheckBox
+                    x:Name="SelectionCheckBox"
+                    Grid.Column="2"
+                    MinWidth="0"
+                    Padding="0"
+                    VerticalAlignment="Center"
+                    IsChecked="{x:Bind IsSelected, Mode=TwoWay}"
+                    Visibility="{x:Bind SelectionVisibility, Mode=OneWay}" />
+            </Grid>
+
+            <!-- Description -->
+            <TextBlock
+                Grid.Row="1"
+                Text="{x:Bind Description, Mode=OneWay}"
+                Style="{StaticResource BodySecondaryTextStyle}"
+                MaxLines="2"
+                TextTrimming="CharacterEllipsis" />
+
+            <!-- Optional Safety Guidance Callout -->
+            <Border
+                Grid.Row="2"
+                Background="{ThemeResource GlassSubtleSurfaceBrush}"
+                BorderBrush="{ThemeResource GlassDividerBrush}"
+                BorderThickness="1"
+                CornerRadius="10"
+                Padding="10,7"
+                Visibility="{x:Bind SafetyGuidanceVisibility, Mode=OneWay}">
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <FontIcon
+                        Grid.Column="0"
+                        Glyph="&#xEA18;"
+                        FontSize="12"
+                        Foreground="{ThemeResource StatusSuccessForegroundBrush}"
+                        VerticalAlignment="Top"
+                        Margin="0,2,0,0" />
+                    <TextBlock
+                        Grid.Column="1"
+                        Text="{x:Bind SafetyGuidance, Mode=OneWay}"
+                        Style="{StaticResource CaptionMutedTextStyle}"
+                        TextWrapping="Wrap" />
+                </Grid>
+            </Border>
+
+            <!-- Bottom Status Row -->
+            <Grid Grid.Row="3" ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <controls:StatusBadge
+                    Grid.Column="0"
+                    Text="{x:Bind StatusText, Mode=OneWay}"
+                    Tone="{x:Bind StatusTone, Mode=OneWay}" />
+
+                <TextBlock
+                    Grid.Column="1"
+                    Text="{x:Bind PhaseTag, Mode=OneWay}"
+                    Style="{StaticResource CaptionMutedTextStyle}"
+                    VerticalAlignment="Center" />
+            </Grid>
+        </Grid>
+    </controls:GlassCard>
+</UserControl>

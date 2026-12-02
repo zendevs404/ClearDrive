@@ -1,0 +1,240 @@
+<UserControl
+    x:Class="ClearDrive.App.Controls.StorageOverviewCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:ClearDrive.App.Controls">
+
+    <controls:GlassCard IsElevated="True" CardPadding="24">
+        <Grid RowSpacing="20">
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="HealthStates">
+                    <VisualState x:Name="Normal">
+                        <VisualState.Setters>
+                            <Setter Target="UsageRing.Foreground" Value="{ThemeResource AppPrimaryAccentBrush}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Low">
+                        <VisualState.Setters>
+                            <Setter Target="UsageRing.Foreground" Value="{ThemeResource StatusWarningDotBrush}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Critical">
+                        <VisualState.Setters>
+                            <Setter Target="UsageRing.Foreground" Value="{ThemeResource StatusErrorDotBrush}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Top Title, Scope Subtitle & Volume/Loading Status -->
+            <Grid Grid.Row="0" ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Spacing="4">
+                    <TextBlock
+                        Text="{x:Bind Title, Mode=OneWay}"
+                        Style="{StaticResource SectionTitleTextStyle}" />
+                    <TextBlock
+                        Text="{x:Bind ScopeDescription, Mode=OneWay}"
+                        Style="{StaticResource BodySecondaryTextStyle}" />
+                </StackPanel>
+
+                <StackPanel
+                    Grid.Column="1"
+                    Orientation="Horizontal"
+                    Spacing="10"
+                    VerticalAlignment="Top">
+                    <ProgressRing
+                        Width="18"
+                        Height="18"
+                        IsActive="{x:Bind IsLoading, Mode=OneWay}"
+                        Visibility="{x:Bind LoadingVisibility, Mode=OneWay}"
+                        VerticalAlignment="Center" />
+
+                    <controls:StatusBadge
+                        Text="{x:Bind StatusLabel, Mode=OneWay}"
+                        Tone="{x:Bind StatusTone, Mode=OneWay}"
+                        VerticalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+
+            <!-- Center Gauge + Tabular Storage Metrics -->
+            <Grid Grid.Row="1" ColumnSpacing="28">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Circular Utilization Ring -->
+                <Grid
+                    Grid.Column="0"
+                    Width="132"
+                    Height="132"
+                    VerticalAlignment="Center">
+                    <Ellipse
+                        Stroke="{ThemeResource GlassTrackBrush}"
+                        StrokeThickness="10"
+                        Fill="{ThemeResource GlassSubtleSurfaceBrush}" />
+
+                    <ProgressRing
+                        x:Name="UsageRing"
+                        Width="126"
+                        Height="126"
+                        IsIndeterminate="{x:Bind IsLoading, Mode=OneWay}"
+                        IsActive="True"
+                        Minimum="0"
+                        Maximum="100"
+                        Value="{x:Bind EffectiveRingValue, Mode=OneWay}"
+                        Foreground="{ThemeResource AppPrimaryAccentBrush}"
+                        Background="Transparent" />
+
+                    <StackPanel
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="2">
+                        <TextBlock
+                            Text="{x:Bind UtilizationDisplayText, Mode=OneWay}"
+                            Style="{StaticResource MetricMediumTextStyle}"
+                            Typography.NumeralAlignment="Tabular"
+                            HorizontalAlignment="Center" />
+                        <TextBlock
+                            Text="USED"
+                            Style="{StaticResource CaptionMutedTextStyle}"
+                            FontSize="10"
+                            CharacterSpacing="60"
+                            HorizontalAlignment="Center" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- 4 Structured Tabular Metric Tiles + Horizontal Usage Bar -->
+                <Grid Grid.Column="1" RowSpacing="16" VerticalAlignment="Center">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" ColumnSpacing="14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border
+                            Grid.Column="0"
+                            Background="{ThemeResource GlassSubtleSurfaceBrush}"
+                            BorderBrush="{ThemeResource GlassBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource GlassSubCardCornerRadius}"
+                            Padding="14,12">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Combined Capacity" Style="{StaticResource CaptionMutedTextStyle}" />
+                                <TextBlock
+                                    Text="{x:Bind TotalStorageText, Mode=OneWay}"
+                                    Style="{StaticResource MetricMediumTextStyle}"
+                                    Typography.NumeralAlignment="Tabular" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Column="1"
+                            Background="{ThemeResource GlassSubtleSurfaceBrush}"
+                            BorderBrush="{ThemeResource GlassBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource GlassSubCardCornerRadius}"
+                            Padding="14,12">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Used Space" Style="{StaticResource CaptionMutedTextStyle}" />
+                                <TextBlock
+                                    Text="{x:Bind UsedStorageText, Mode=OneWay}"
+                                    Style="{StaticResource MetricMediumTextStyle}"
+                                    Typography.NumeralAlignment="Tabular" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Column="2"
+                            Background="{ThemeResource GlassSubtleSurfaceBrush}"
+                            BorderBrush="{ThemeResource GlassBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource GlassSubCardCornerRadius}"
+                            Padding="14,12">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Total Free" Style="{StaticResource CaptionMutedTextStyle}" />
+                                <TextBlock
+                                    Text="{x:Bind FreeStorageText, Mode=OneWay}"
+                                    Style="{StaticResource MetricMediumTextStyle}"
+                                    Typography.NumeralAlignment="Tabular" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Column="3"
+                            Background="{ThemeResource GlassSubtleSurfaceBrush}"
+                            BorderBrush="{ThemeResource GlassBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource GlassSubCardCornerRadius}"
+                            Padding="14,12">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Available to User" Style="{StaticResource CaptionMutedTextStyle}" />
+                                <TextBlock
+                                    Text="{x:Bind AvailableStorageText, Mode=OneWay}"
+                                    Style="{StaticResource MetricMediumTextStyle}"
+                                    Typography.NumeralAlignment="Tabular" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <controls:StorageUsageBar
+                        Grid.Row="1"
+                        Label="Combined storage across detected volumes"
+                        ShowHeader="True"
+                        BarHeight="10"
+                        HasData="{x:Bind HasScanData, Mode=OneWay}"
+                        Percentage="{x:Bind UtilizationPercentage, Mode=OneWay}"
+                        HealthState="{x:Bind HealthState, Mode=OneWay}" />
+                </Grid>
+            </Grid>
+
+            <!-- Advisory / Empty State Footer Banner -->
+            <Border
+                Grid.Row="2"
+                Background="{ThemeResource GlassSubtleSurfaceBrush}"
+                BorderBrush="{ThemeResource GlassBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="{StaticResource GlassSubCardCornerRadius}"
+                Padding="14,10"
+                Visibility="{x:Bind EmptyStateVisibility, Mode=OneWay}">
+                <Grid ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <FontIcon
+                        Grid.Column="0"
+                        Glyph="&#xE946;"
+                        FontSize="15"
+                        Foreground="{ThemeResource AppPrimaryAccentBrush}"
+                        VerticalAlignment="Center" />
+
+                    <TextBlock
+                        Grid.Column="1"
+                        Text="{x:Bind EmptyStateMessage, Mode=OneWay}"
+                        Style="{StaticResource BodySecondaryTextStyle}"
+                        VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+        </Grid>
+    </controls:GlassCard>
+</UserControl>

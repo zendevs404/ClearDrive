@@ -1,0 +1,40 @@
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+AppPackages/
+BundleArtifacts/
+*.appx
+*.appxbundle
+*.msix
+*.msixbundle
+*.msixupload
+*.cer
+*.pfx
+
+# .NET / Visual Studio / VS Code
+.vs/
+.vscode/*.log
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+TestResults/
+coverage/
+*.trx
+*.coverage
+*.coveragexml
+
+# NuGet & WinApp CLI
+*.nupkg
+*.snupkg
+.nuget/
+.winapp/
+packages/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini

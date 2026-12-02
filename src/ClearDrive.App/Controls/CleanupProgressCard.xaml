@@ -1,0 +1,84 @@
+<UserControl
+    x:Class="ClearDrive.App.Controls.CleanupProgressCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:ClearDrive.App.Controls">
+
+    <controls:GlassCard IsElevated="True" CardPadding="20">
+        <StackPanel Spacing="14">
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Spacing="3">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="Cleaning Validated Files" Style="{StaticResource SectionTitleTextStyle}" />
+                        <controls:StatusBadge Text="Sequential Execution" Tone="Accent" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <TextBlock
+                        Text="{x:Bind CurrentFileLine, Mode=OneWay}"
+                        Style="{StaticResource CaptionMutedTextStyle}"
+                        TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+
+                <controls:GlassButton
+                    Grid.Column="1"
+                    Text="Cancel Cleanup"
+                    IconGlyph="&#xE711;"
+                    Variant="Secondary"
+                    Command="{x:Bind CancelCommand, Mode=OneWay}"
+                    VerticalAlignment="Center"
+                    AccessibleName="Cancel Cleanup" />
+            </Grid>
+
+            <ProgressBar
+                Minimum="0"
+                Maximum="100"
+                Value="{x:Bind ProgressPercentage, Mode=OneWay}"
+                IsIndeterminate="False" />
+
+            <Grid ColumnSpacing="14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Spacing="2">
+                    <TextBlock Text="Processed" Style="{StaticResource CaptionMutedTextStyle}" />
+                    <TextBlock Text="{x:Bind ProcessedSummaryText, Mode=OneWay}" Style="{StaticResource MetricMediumTextStyle}" Typography.NumeralAlignment="Tabular" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Spacing="2">
+                    <TextBlock Text="Deleted" Style="{StaticResource CaptionMutedTextStyle}" />
+                    <TextBlock Text="{x:Bind DeletedCountText, Mode=OneWay}" Style="{StaticResource MetricMediumTextStyle}" Typography.NumeralAlignment="Tabular" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Spacing="2">
+                    <TextBlock Text="Pending" Style="{StaticResource CaptionMutedTextStyle}" />
+                    <TextBlock Text="{x:Bind PendingCountText, Mode=OneWay}" Style="{StaticResource MetricMediumTextStyle}" Typography.NumeralAlignment="Tabular" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="3" Spacing="2">
+                    <TextBlock Text="Skipped" Style="{StaticResource CaptionMutedTextStyle}" />
+                    <TextBlock Text="{x:Bind SkippedCountText, Mode=OneWay}" Style="{StaticResource MetricMediumTextStyle}" Typography.NumeralAlignment="Tabular" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="4" Spacing="2">
+                    <TextBlock Text="Failed" Style="{StaticResource CaptionMutedTextStyle}" />
+                    <TextBlock Text="{x:Bind FailedCountText, Mode=OneWay}" Style="{StaticResource MetricMediumTextStyle}" Typography.NumeralAlignment="Tabular" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="5" Spacing="2">
+                    <TextBlock Text="Logical Deleted" Style="{StaticResource CaptionMutedTextStyle}" />
+                    <TextBlock Text="{x:Bind LogicalDeletedBytesText, Mode=OneWay}" Style="{StaticResource MetricMediumTextStyle}" Typography.NumeralAlignment="Tabular" />
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </controls:GlassCard>
+</UserControl>

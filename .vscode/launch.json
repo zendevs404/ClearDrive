@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ClearDrive App (WinApp CLI + CoreCLR)",
+      "type": "winapp",
+      "request": "launch",
+      "debuggerType": "coreclr",
+      "inputFolder": "${workspaceFolder}/src/ClearDrive.App",
+      "workingDirectory": "${workspaceFolder}"
+    },
+    {
+      "name": "ClearDrive Worker (.NET CoreCLR)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/ClearDrive.Worker/bin/Debug/net10.0/ClearDrive.Worker.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/ClearDrive.Worker",
+      "console": "internalConsole"
+    }
+  ]
+}

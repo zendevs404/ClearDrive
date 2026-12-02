@@ -1,0 +1,54 @@
+<UserControl
+    x:Class="ClearDrive.App.Controls.GlassButton"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid>
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="VariantStates">
+                <VisualState x:Name="Primary">
+                    <VisualState.Setters>
+                        <Setter Target="ActionButton.Background" Value="{ThemeResource GlassPrimaryButtonGradientBrush}" />
+                        <Setter Target="ActionButton.Foreground" Value="{ThemeResource AppOnAccentTextBrush}" />
+                        <Setter Target="ActionButton.BorderBrush" Value="{ThemeResource GlassSpecularRimBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Secondary">
+                    <VisualState.Setters>
+                        <Setter Target="ActionButton.Background" Value="{ThemeResource GlassSubtleSurfaceBrush}" />
+                        <Setter Target="ActionButton.Foreground" Value="{ThemeResource AppPrimaryTextBrush}" />
+                        <Setter Target="ActionButton.BorderBrush" Value="{ThemeResource GlassBorderBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Subtle">
+                    <VisualState.Setters>
+                        <Setter Target="ActionButton.Background" Value="Transparent" />
+                        <Setter Target="ActionButton.Foreground" Value="{ThemeResource AppSecondaryTextBrush}" />
+                        <Setter Target="ActionButton.BorderBrush" Value="Transparent" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <Button
+            x:Name="ActionButton"
+            Style="{StaticResource GlassPrimaryButtonStyle}"
+            Command="{x:Bind Command, Mode=OneWay}"
+            CommandParameter="{x:Bind CommandParameter, Mode=OneWay}"
+            IsEnabled="{x:Bind IsActionEnabled, Mode=OneWay}"
+            Click="OnButtonClicked"
+            HorizontalAlignment="{x:Bind HorizontalAlignment, Mode=OneWay}">
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <FontIcon
+                    x:Name="ButtonGlyphIcon"
+                    Glyph="{x:Bind IconGlyph, Mode=OneWay}"
+                    FontSize="14"
+                    VerticalAlignment="Center"
+                    Visibility="{x:Bind HasIconGlyph, Mode=OneWay}" />
+                <TextBlock
+                    Text="{x:Bind Text, Mode=OneWay}"
+                    VerticalAlignment="Center" />
+            </StackPanel>
+        </Button>
+    </Grid>
+</UserControl>

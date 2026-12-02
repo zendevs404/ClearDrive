@@ -1,0 +1,38 @@
+{
+  "editor.formatOnSave": true,
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "[csharp]": {
+    "editor.defaultFormatter": "ms-dotnettools.csharp",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4
+  },
+  "[xml]": {
+    "editor.tabSize": 4
+  },
+  "[json]": {
+    "editor.tabSize": 2
+  },
+  "[jsonc]": {
+    "editor.tabSize": 2
+  },
+  "dotnet.defaultSolution": "ClearDrive.slnx",
+  "files.associations": {
+    "*.xaml": "xml",
+    "*.appxmanifest": "xml",
+    "*.slnx": "xml"
+  },
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true,
+    "**/AppPackages": true,
+    "**/BundleArtifacts": true,
+    "**/.winapp": true
+  },
+  "search.exclude": {
+    "**/bin": true,
+    "**/obj": true,
+    "**/AppPackages": true,
+    "**/TestResults": true
+  }
+}

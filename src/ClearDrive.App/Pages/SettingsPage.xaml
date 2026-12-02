@@ -1,0 +1,356 @@
+<Page
+    x:Class="ClearDrive.App.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:ClearDrive.App.Controls">
+
+    <ScrollViewer Style="{StaticResource PageScrollViewerStyle}">
+        <StackPanel Spacing="22" MaxWidth="980" HorizontalAlignment="Stretch">
+
+            <!-- Header -->
+            <StackPanel Spacing="6">
+                <TextBlock Text="Settings" Style="{StaticResource PageTitleTextStyle}" />
+                <TextBlock
+                    Text="Customize ClearDrive appearance, translucent material behavior, storage scope defaults, and safety policies."
+                    Style="{StaticResource PageSubtitleTextStyle}" />
+            </StackPanel>
+
+            <!-- 1. APPEARANCE (LIVE IN PHASE 1) -->
+            <StackPanel Spacing="10">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Appearance" Style="{StaticResource SectionTitleTextStyle}" />
+                    <controls:StatusBadge Text="Active" Tone="Success" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <controls:GlassCard CardPadding="20">
+                    <StackPanel>
+                        <Grid ColumnSpacing="20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="Application theme" Style="{StaticResource BodyStrongTextStyle}" />
+                                <TextBlock
+                                    Text="Switch immediately between Light, Dark, or Windows System default appearance."
+                                    Style="{StaticResource BodySecondaryTextStyle}" />
+                            </StackPanel>
+
+                            <ComboBox
+                                Grid.Column="1"
+                                Style="{StaticResource GlassComboBoxStyle}"
+                                ItemsSource="{x:Bind ViewModel.ThemeOptions}"
+                                SelectedIndex="{x:Bind ViewModel.SelectedThemeIndex, Mode=TwoWay}"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="Application theme selector" />
+                        </Grid>
+
+                        <Border Style="{StaticResource SettingsRowDividerStyle}" />
+
+                        <Grid ColumnSpacing="20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="Liquid Glass transparency &amp; system backdrop" Style="{StaticResource BodyStrongTextStyle}" />
+                                <TextBlock
+                                    Text="{x:Bind ViewModel.BackdropSupportSummary, Mode=OneWay}"
+                                    Style="{StaticResource BodySecondaryTextStyle}" />
+                            </StackPanel>
+
+                            <ToggleSwitch
+                                Grid.Column="1"
+                                IsOn="{x:Bind ViewModel.EnableTransparencyEffects, Mode=TwoWay}"
+                                OnContent="Glass"
+                                OffContent="Solid"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="Toggle Liquid Glass transparency effects" />
+                        </Grid>
+                    </StackPanel>
+                </controls:GlassCard>
+            </StackPanel>
+
+            <!-- 2. STORAGE -->
+            <StackPanel Spacing="10">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Storage" Style="{StaticResource SectionTitleTextStyle}" />
+                    <controls:StatusBadge Text="Scope Preview" Tone="Accent" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <controls:GlassCard CardPadding="20">
+                    <StackPanel>
+                        <Grid ColumnSpacing="20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Spacing="2">
+                                <TextBlock Text="Default drive scope" Style="{StaticResource BodyStrongTextStyle}" />
+                                <TextBlock
+                                    Text="{x:Bind ViewModel.DefaultScopeSummary, Mode=OneWay}"
+                                    Style="{StaticResource BodySecondaryTextStyle}" />
+                            </StackPanel>
+
+                            <controls:StatusBadge Text="All Eligible Volumes" Tone="Neutral" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <Border Style="{StaticResource SettingsRowDividerStyle}" />
+
+                        <Grid ColumnSpacing="20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="Include mounted removable drives" Style="{StaticResource BodyStrongTextStyle}" />
+                                <TextBlock
+                                    Text="Allow ready USB and external local volumes to be eligible for scanning in Phase 2."
+                                    Style="{StaticResource BodySecondaryTextStyle}" />
+                            </StackPanel>
+                            <ToggleSwitch
+                                Grid.Column="1"
+                                IsOn="{x:Bind ViewModel.IncludeRemovableDrives, Mode=TwoWay}"
+                                OnContent="Included"
+                                OffContent="Excluded"
+                                VerticalAlignment="Center" />
+                        </Grid>
+
+                        <Border Style="{StaticResource SettingsRowDividerStyle}" />
+
+                        <Grid ColumnSpacing="20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="Exclude network drives and shares" Style="{StaticResource BodyStrongTextStyle}" />
+                                <TextBlock
+                                    Text="Recommended safety default preventing scanning across mapped network locations."
+                                    Style="{StaticResource BodySecondaryTextStyle}" />
+                            </StackPanel>
+                            <ToggleSwitch
+                                Grid.Column="1"
+                                IsOn="{x:Bind ViewModel.ExcludeNetworkDrives, Mode=TwoWay}"
+                                OnContent="Excluded"
+                                OffContent="Included"
+                                VerticalAlignment="Center" />
+                        </Grid>
+
+                        <Border Style="{StaticResource SettingsRowDividerStyle}" />
+
+                        <Grid ColumnSpacing="20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="Exclude optical drives" Style="{StaticResource BodyStrongTextStyle}" />
+                                <TextBlock
+                                    Text="Skip CD, DVD, and Blu-ray media automatically."
+                                    Style="{StaticResource BodySecondaryTextStyle}" />
+                            </StackPanel>
+                            <ToggleSwitch
+                                Grid.Column="1"
+                                IsOn="{x:Bind ViewModel.ExcludeOpticalDrives, Mode=TwoWay}"
+                                OnContent="Excluded"
+                                OffContent="Included"
+                                VerticalAlignment="Center" />
+                        </Grid>
+                    </StackPanel>
+                </controls:GlassCard>
+            </StackPanel>
+
+            <!-- 3. CLEANUP (PLACEHOLDER FOR PHASE 3-4) -->
+            <StackPanel Spacing="10">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Cleanup" Style="{StaticResource SectionTitleTextStyle}" />
+                    <controls:StatusBadge Text="Placeholder • Phase 3–4" Tone="Neutral" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <controls:GlassCard CardPadding="20">
+                    <StackPanel>
+                        <Grid ColumnSpacing="20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="Default temporary-file age threshold" Style="{StaticResource BodyStrongTextStyle}" />
+                                <TextBlock
+                                    Text="Skip recently modified files to avoid interfering with active applications."
+                                    Style="{StaticResource BodySecondaryTextStyle}" />
+                            </StackPanel>
+                            <ComboBox
+                                Grid.Column="1"
+                                Style="{StaticResource GlassComboBoxStyle}"
+                                ItemsSource="{x:Bind ViewModel.FileAgeThresholdOptions}"
+                                SelectedIndex="{x:Bind ViewModel.SelectedFileAgeThresholdIndex, Mode=TwoWay}"
+                                IsEnabled="False"
+                                VerticalAlignment="Center" />
+                        </Grid>
+
+                        <Border Style="{StaticResource SettingsRowDividerStyle}" />
+
+                        <Grid ColumnSpacing="20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="Require confirmation before deletion" Style="{StaticResource BodyStrongTextStyle}" />
+                                <TextBlock
+                                    Text="Always display a transparent preview of proposed files before removing anything."
+                                    Style="{StaticResource BodySecondaryTextStyle}" />
+                            </StackPanel>
+                            <ToggleSwitch
+                                Grid.Column="1"
+                                IsOn="{x:Bind ViewModel.RequireConfirmationBeforeDeletion, Mode=TwoWay}"
+                                IsEnabled="False"
+                                OnContent="Required"
+                                OffContent="Off"
+                                VerticalAlignment="Center" />
+                        </Grid>
+
+                        <Border Style="{StaticResource SettingsRowDividerStyle}" />
+
+                        <Grid ColumnSpacing="20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="Skip symbolic links, junctions &amp; reparse points" Style="{StaticResource BodyStrongTextStyle}" />
+                                <TextBlock
+                                    Text="Enforces strict reparse-point safety so cleanup never escapes allowlisted folders."
+                                    Style="{StaticResource BodySecondaryTextStyle}" />
+                            </StackPanel>
+                            <ToggleSwitch
+                                Grid.Column="1"
+                                IsOn="{x:Bind ViewModel.SkipReparsePointsAndLinks, Mode=TwoWay}"
+                                IsEnabled="False"
+                                OnContent="Protected"
+                                OffContent="Off"
+                                VerticalAlignment="Center" />
+                        </Grid>
+                    </StackPanel>
+                </controls:GlassCard>
+            </StackPanel>
+
+            <!-- 4. AUTOMATION (PLACEHOLDER FOR PHASE 6) -->
+            <StackPanel Spacing="10">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Automation" Style="{StaticResource SectionTitleTextStyle}" />
+                    <controls:StatusBadge Text="Placeholder • Phase 6" Tone="Neutral" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <controls:GlassCard CardPadding="20">
+                    <Grid ColumnSpacing="14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon
+                            Grid.Column="0"
+                            Glyph="&#xE787;"
+                            FontSize="17"
+                            Foreground="{ThemeResource AppSecondaryTextBrush}"
+                            VerticalAlignment="Center" />
+                        <TextBlock
+                            Grid.Column="1"
+                            Text="{x:Bind ViewModel.AutomationPlaceholderSummary, Mode=OneWay}"
+                            Style="{StaticResource BodySecondaryTextStyle}"
+                            VerticalAlignment="Center" />
+                    </Grid>
+                </controls:GlassCard>
+            </StackPanel>
+
+            <!-- 5. ABOUT -->
+            <StackPanel Spacing="10">
+                <TextBlock Text="About" Style="{StaticResource SectionTitleTextStyle}" />
+
+                <controls:GlassCard IsElevated="True" CardPadding="20">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnSpacing="14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border
+                                Grid.Column="0"
+                                Width="42"
+                                Height="42"
+                                CornerRadius="12"
+                                Background="{ThemeResource GlassPrimaryButtonGradientBrush}"
+                                BorderBrush="{ThemeResource GlassSpecularRimBrush}"
+                                BorderThickness="1">
+                                <FontIcon
+                                    Glyph="&#xEDA2;"
+                                    FontSize="18"
+                                    Foreground="{ThemeResource AppOnAccentTextBrush}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center" />
+                            </Border>
+
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                <TextBlock
+                                    Text="{x:Bind ViewModel.ApplicationName, Mode=OneWay}"
+                                    Style="{StaticResource CardTitleTextStyle}" />
+                                <TextBlock
+                                    Text="{x:Bind ViewModel.CurrentPhaseLabel, Mode=OneWay}"
+                                    Style="{StaticResource BodySecondaryTextStyle}" />
+                            </StackPanel>
+
+                            <controls:StatusBadge
+                                Grid.Column="2"
+                                Text="{x:Bind ViewModel.ApplicationVersion, Mode=OneWay}"
+                                Tone="Accent"
+                                VerticalAlignment="Center" />
+                        </Grid>
+
+                        <Border Style="{StaticResource SettingsRowDividerStyle}" Margin="0,4" />
+
+                        <Grid ColumnSpacing="20" RowSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="160" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Runtime" Style="{StaticResource CaptionMutedTextStyle}" />
+                            <TextBlock
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                Text="{x:Bind ViewModel.RuntimeInformationText, Mode=OneWay}"
+                                Style="{StaticResource BodyRegularTextStyle}" />
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Operating System" Style="{StaticResource CaptionMutedTextStyle}" />
+                            <TextBlock
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Text="{x:Bind ViewModel.OperatingSystemText, Mode=OneWay}"
+                                Style="{StaticResource BodyRegularTextStyle}" />
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Architecture" Style="{StaticResource CaptionMutedTextStyle}" />
+                            <TextBlock
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Text="{x:Bind ViewModel.ProjectDetailsText, Mode=OneWay}"
+                                Style="{StaticResource BodySecondaryTextStyle}" />
+                        </Grid>
+                    </StackPanel>
+                </controls:GlassCard>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,27 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Release" />
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+    <Platform Name="ARM64" />
+  </Configurations>
+
+  <Folder Name="/src/">
+    <Project Path="src/ClearDrive.App/ClearDrive.App.csproj">
+      <Platform Solution="*|Any CPU" Project="x64" />
+      <Platform Solution="*|x64" Project="x64" />
+      <Platform Solution="*|x86" Project="x86" />
+      <Platform Solution="*|ARM64" Project="ARM64" />
+    </Project>
+    <Project Path="src/ClearDrive.Core/ClearDrive.Core.csproj" />
+    <Project Path="src/ClearDrive.Infrastructure/ClearDrive.Infrastructure.csproj" />
+    <Project Path="src/ClearDrive.Worker/ClearDrive.Worker.csproj" />
+  </Folder>
+
+  <Folder Name="/tests/">
+    <Project Path="tests/ClearDrive.Core.Tests/ClearDrive.Core.Tests.csproj" />
+    <Project Path="tests/ClearDrive.Infrastructure.Tests/ClearDrive.Infrastructure.Tests.csproj" />
+  </Folder>
+</Solution>

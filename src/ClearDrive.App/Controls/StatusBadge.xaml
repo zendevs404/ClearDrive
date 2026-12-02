@@ -1,0 +1,78 @@
+<UserControl
+    x:Class="ClearDrive.App.Controls.StatusBadge"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid>
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="ToneStates">
+                <VisualState x:Name="Neutral">
+                    <VisualState.Setters>
+                        <Setter Target="PillBorder.Background" Value="{ThemeResource StatusNeutralBackgroundBrush}" />
+                        <Setter Target="PillBorder.BorderBrush" Value="{ThemeResource StatusNeutralBorderBrush}" />
+                        <Setter Target="IndicatorDot.Fill" Value="{ThemeResource StatusNeutralDotBrush}" />
+                        <Setter Target="LabelText.Foreground" Value="{ThemeResource StatusNeutralForegroundBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Accent">
+                    <VisualState.Setters>
+                        <Setter Target="PillBorder.Background" Value="{ThemeResource AppPrimaryAccentSoftBrush}" />
+                        <Setter Target="PillBorder.BorderBrush" Value="{ThemeResource AppPrimaryAccentBorderBrush}" />
+                        <Setter Target="IndicatorDot.Fill" Value="{ThemeResource AppPrimaryAccentBrush}" />
+                        <Setter Target="LabelText.Foreground" Value="{ThemeResource AppPrimaryAccentBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Success">
+                    <VisualState.Setters>
+                        <Setter Target="PillBorder.Background" Value="{ThemeResource StatusSuccessBackgroundBrush}" />
+                        <Setter Target="PillBorder.BorderBrush" Value="{ThemeResource StatusSuccessBorderBrush}" />
+                        <Setter Target="IndicatorDot.Fill" Value="{ThemeResource StatusSuccessForegroundBrush}" />
+                        <Setter Target="LabelText.Foreground" Value="{ThemeResource StatusSuccessForegroundBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Warning">
+                    <VisualState.Setters>
+                        <Setter Target="PillBorder.Background" Value="{ThemeResource StatusWarningBackgroundBrush}" />
+                        <Setter Target="PillBorder.BorderBrush" Value="{ThemeResource StatusWarningBorderBrush}" />
+                        <Setter Target="IndicatorDot.Fill" Value="{ThemeResource StatusWarningDotBrush}" />
+                        <Setter Target="LabelText.Foreground" Value="{ThemeResource StatusWarningForegroundBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Error">
+                    <VisualState.Setters>
+                        <Setter Target="PillBorder.Background" Value="{ThemeResource StatusErrorBackgroundBrush}" />
+                        <Setter Target="PillBorder.BorderBrush" Value="{ThemeResource StatusErrorBorderBrush}" />
+                        <Setter Target="IndicatorDot.Fill" Value="{ThemeResource StatusErrorDotBrush}" />
+                        <Setter Target="LabelText.Foreground" Value="{ThemeResource StatusErrorForegroundBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <Border
+            x:Name="PillBorder"
+            Background="{ThemeResource StatusNeutralBackgroundBrush}"
+            BorderBrush="{ThemeResource StatusNeutralBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="{StaticResource GlassPillCornerRadius}"
+            Padding="10,4"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Left">
+            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                <Ellipse
+                    x:Name="IndicatorDot"
+                    Width="6"
+                    Height="6"
+                    Fill="{ThemeResource StatusNeutralDotBrush}"
+                    VerticalAlignment="Center"
+                    Visibility="{x:Bind ShowIndicatorDot, Mode=OneWay}" />
+                <TextBlock
+                    x:Name="LabelText"
+                    Text="{x:Bind Text, Mode=OneWay}"
+                    Style="{StaticResource BadgeTextStyle}"
+                    Foreground="{ThemeResource StatusNeutralForegroundBrush}"
+                    VerticalAlignment="Center" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

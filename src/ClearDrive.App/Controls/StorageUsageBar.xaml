@@ -1,0 +1,73 @@
+<UserControl
+    x:Class="ClearDrive.App.Controls.StorageUsageBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid RowSpacing="6">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="HealthStates">
+                <VisualState x:Name="Normal">
+                    <VisualState.Setters>
+                        <Setter Target="FillBorder.Background" Value="{ThemeResource StorageBarFillGradientBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Low">
+                    <VisualState.Setters>
+                        <Setter Target="FillBorder.Background" Value="{ThemeResource StorageBarWarningFillBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Critical">
+                    <VisualState.Setters>
+                        <Setter Target="FillBorder.Background" Value="{ThemeResource StorageBarCriticalFillBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid
+            Grid.Row="0"
+            Visibility="{x:Bind HeaderVisibility, Mode=OneWay}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock
+                Grid.Column="0"
+                Text="{x:Bind Label, Mode=OneWay}"
+                Style="{StaticResource CaptionMutedTextStyle}" />
+
+            <TextBlock
+                Grid.Column="1"
+                Text="{x:Bind FormattedPercentage, Mode=OneWay}"
+                Style="{StaticResource CaptionMutedTextStyle}"
+                Typography.NumeralAlignment="Tabular" />
+        </Grid>
+
+        <Border
+            x:Name="TrackBorder"
+            Grid.Row="1"
+            Height="{x:Bind BarHeight, Mode=OneWay}"
+            Background="{ThemeResource GlassTrackBrush}"
+            BorderBrush="{ThemeResource GlassBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="999"
+            SizeChanged="OnTrackSizeChanged">
+            <Border
+                x:Name="FillBorder"
+                HorizontalAlignment="Left"
+                Width="0"
+                Background="{ThemeResource StorageBarFillGradientBrush}"
+                CornerRadius="999">
+                <Border.BackgroundTransition>
+                    <BrushTransition Duration="0:0:0.22" />
+                </Border.BackgroundTransition>
+            </Border>
+        </Border>
+    </Grid>
+</UserControl>
