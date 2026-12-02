@@ -177,7 +177,8 @@
                             Style="{StaticResource BodySecondaryTextStyle}" />
                         <TextBlock
                             Text="{x:Bind ViewModel.CleanupScanScopeText, Mode=OneWay}"
-                            Style="{StaticResource CaptionMutedTextStyle}" />
+                            Style="{StaticResource CaptionMutedTextStyle}"
+                            TextWrapping="Wrap" />
                     </StackPanel>
 
                     <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
@@ -364,7 +365,7 @@
                             Text="Cleanup Categories"
                             Style="{StaticResource SectionTitleTextStyle}" />
                         <TextBlock
-                            Text="Preview of allowlisted cleanup targets — dry-run scanning arrives in Phase 3."
+                            Text="Allowlisted cleanup targets — scan and review candidates on the Cleanup page."
                             Style="{StaticResource BodySecondaryTextStyle}" />
                     </StackPanel>
 
@@ -428,7 +429,7 @@
 
                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
                         <TextBlock
-                            Text="Read-Only Volume Analysis Active"
+                            Text="Safe Cleanup Guardrails Active"
                             Style="{StaticResource BodyStrongTextStyle}" />
                         <TextBlock
                             Text="{x:Bind ViewModel.ActionNotice, Mode=OneWay}"
@@ -437,7 +438,7 @@
 
                     <controls:StatusBadge
                         Grid.Column="2"
-                        Text="Zero Deletion"
+                        Text="Confirmed Only"
                         Tone="Success"
                         VerticalAlignment="Center" />
                 </Grid>

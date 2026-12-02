@@ -39,7 +39,7 @@ public sealed partial class StorageUsageBar : UserControl
             nameof(BarHeight),
             typeof(double),
             typeof(StorageUsageBar),
-            new PropertyMetadata(8d));
+            new PropertyMetadata(8d, OnBarPropertyChanged));
 
     public static readonly DependencyProperty ShowHeaderProperty =
         DependencyProperty.Register(
@@ -54,6 +54,13 @@ public sealed partial class StorageUsageBar : UserControl
             typeof(StorageHealthState),
             typeof(StorageUsageBar),
             new PropertyMetadata(StorageHealthState.Normal, OnHealthStateChanged));
+
+    public static readonly DependencyProperty IsIndeterminateProperty =
+        DependencyProperty.Register(
+            nameof(IsIndeterminate),
+            typeof(bool),
+            typeof(StorageUsageBar),
+            new PropertyMetadata(false, OnBarPropertyChanged));
 
     public StorageUsageBar()
     {
@@ -101,12 +108,26 @@ public sealed partial class StorageUsageBar : UserControl
         set => SetValue(HealthStateProperty, value);
     }
 
+    public bool IsIndeterminate
+    {
+        get => (bool)GetValue(IsIndeterminateProperty);
+        set => SetValue(IsIndeterminateProperty, value);
+    }
+
+    public CornerRadius TrackCornerRadius => new(Math.Max(2d, BarHeight / 2d));
+
     public Visibility HeaderVisibility => ShowHeader ? Visibility.Visible : Visibility.Collapsed;
 
+    public Visibility DeterminateBarVisibility => IsIndeterminate ? Visibility.Collapsed : Visibility.Visible;
+
+    public Visibility IndeterminateBarVisibility => IsIndeterminate ? Visibility.Visible : Visibility.Collapsed;
+
     public string FormattedPercentage =>
-        HasData
-            ? string.Format(CultureInfo.InvariantCulture, "{0:0.#}% Used", Math.Clamp(Percentage, 0d, 100d))
-            : "—";
+        IsIndeterminate
+            ? "Scanning..."
+            : HasData
+                ? string.Format(CultureInfo.InvariantCulture, "{0:0.#}% Used", Math.Clamp(Percentage, 0d, 100d))
+                : "—";
 
     private static void OnBarPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
@@ -134,9 +155,11 @@ public sealed partial class StorageUsageBar : UserControl
 
     private void UpdateAccessibility()
     {
-        string summary = HasData
-            ? $"{Label}: {FormattedPercentage} ({HealthState})"
-            : $"{Label}: no storage data";
+        string summary = IsIndeterminate
+            ? $"{Label}: scanning storage volumes"
+            : HasData
+                ? $"{Label}: {FormattedPercentage} ({HealthState})"
+                : $"{Label}: no storage data";
         AutomationProperties.SetName(this, summary);
     }
 
@@ -147,10 +170,17 @@ public sealed partial class StorageUsageBar : UserControl
 
     private void UpdateFillWidth(bool animate)
     {
-        double availableWidth = Math.Max(0d, TrackBorder.ActualWidth - 2d);
-        double targetWidth = (!HasData || availableWidth <= 0d)
+        if (IsIndeterminate)
+        {
+            _widthStoryboard?.Stop();
+            return;
+        }
+
+        double availableWidth = Math.Max(0d, TrackBorder.ActualWidth);
+        double clampedPercent = Math.Clamp(Percentage, 0d, 100d);
+        double targetWidth = (!HasData || availableWidth <= 0d || clampedPercent <= 0d)
             ? 0d
-            : availableWidth * (Math.Clamp(Percentage, 0d, 100d) / 100d);
+            : Math.Min(availableWidth, Math.Max(BarHeight, availableWidth * (clampedPercent / 100d)));
 
         _widthStoryboard?.Stop();
 

@@ -58,6 +58,7 @@
                     <ProgressRing
                         Width="18"
                         Height="18"
+                        Foreground="{ThemeResource AppPrimaryAccentBrush}"
                         IsActive="{x:Bind IsLoading, Mode=OneWay}"
                         Visibility="{x:Bind LoadingVisibility, Mode=OneWay}"
                         VerticalAlignment="Center" />
@@ -76,28 +77,27 @@
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
-                <!-- Circular Utilization Ring -->
+                <!-- Circular Utilization Ring (native concentric ProgressRing track avoids double-ring mismatch) -->
                 <Grid
                     Grid.Column="0"
                     Width="132"
                     Height="132"
                     VerticalAlignment="Center">
                     <Ellipse
-                        Stroke="{ThemeResource GlassTrackBrush}"
-                        StrokeThickness="10"
+                        Margin="10"
                         Fill="{ThemeResource GlassSubtleSurfaceBrush}" />
 
                     <ProgressRing
                         x:Name="UsageRing"
-                        Width="126"
-                        Height="126"
+                        Width="128"
+                        Height="128"
                         IsIndeterminate="{x:Bind IsLoading, Mode=OneWay}"
                         IsActive="True"
                         Minimum="0"
                         Maximum="100"
                         Value="{x:Bind EffectiveRingValue, Mode=OneWay}"
                         Foreground="{ThemeResource AppPrimaryAccentBrush}"
-                        Background="Transparent" />
+                        Background="{ThemeResource GlassTrackBrush}" />
 
                     <StackPanel
                         HorizontalAlignment="Center"
@@ -109,7 +109,7 @@
                             Typography.NumeralAlignment="Tabular"
                             HorizontalAlignment="Center" />
                         <TextBlock
-                            Text="USED"
+                            Text="{x:Bind RingCaptionText, Mode=OneWay}"
                             Style="{StaticResource CaptionMutedTextStyle}"
                             FontSize="10"
                             CharacterSpacing="60"
@@ -203,6 +203,7 @@
                         ShowHeader="True"
                         BarHeight="10"
                         HasData="{x:Bind HasScanData, Mode=OneWay}"
+                        IsIndeterminate="{x:Bind IsLoading, Mode=OneWay}"
                         Percentage="{x:Bind UtilizationPercentage, Mode=OneWay}"
                         HealthState="{x:Bind HealthState, Mode=OneWay}" />
                 </Grid>

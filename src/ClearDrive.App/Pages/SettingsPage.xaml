@@ -95,7 +95,7 @@
                                     Style="{StaticResource BodySecondaryTextStyle}" />
                             </StackPanel>
 
-                            <controls:StatusBadge Text="All Eligible Volumes" Tone="Neutral" VerticalAlignment="Center" />
+                            <controls:StatusBadge Grid.Column="1" Text="All Eligible Volumes" Tone="Neutral" VerticalAlignment="Center" />
                         </Grid>
 
                         <Border Style="{StaticResource SettingsRowDividerStyle}" />

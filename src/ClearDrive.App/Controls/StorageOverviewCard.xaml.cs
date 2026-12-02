@@ -143,6 +143,8 @@ public sealed partial class StorageOverviewCard : UserControl
                 ? string.Format(CultureInfo.InvariantCulture, "{0:0.#}%", Math.Clamp(UtilizationPercentage, 0d, 100d))
                 : "—";
 
+    public string RingCaptionText => IsLoading ? "SCANNING" : "USED";
+
     public Visibility LoadingVisibility => IsLoading ? Visibility.Visible : Visibility.Collapsed;
 
     public Visibility EmptyStateVisibility =>

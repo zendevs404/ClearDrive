@@ -156,7 +156,7 @@
                                 Text="{x:Bind ViewModel.SelectedDrivesPolicy, Mode=OneWay}"
                                 Style="{StaticResource BodySecondaryTextStyle}" />
                         </StackPanel>
-                        <controls:StatusBadge Text="Configured in Phase 2 &amp; 6" Tone="Neutral" VerticalAlignment="Center" />
+                        <controls:StatusBadge Grid.Column="1" Text="Configured in Phase 2 &amp; 6" Tone="Neutral" VerticalAlignment="Center" />
                     </Grid>
 
                     <Border Style="{StaticResource SettingsRowDividerStyle}" />

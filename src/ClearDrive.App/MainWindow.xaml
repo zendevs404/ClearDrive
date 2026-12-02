@@ -46,7 +46,7 @@
                 x:Name="AppTitleBar"
                 Grid.Row="0"
                 Background="Transparent"
-                Padding="18,0,152,0">
+                Padding="18,0,168,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
@@ -86,9 +86,9 @@
                 <Border
                     Grid.Column="2"
                     Style="{StaticResource GlassInfoPillBorderStyle}"
-                    Padding="10,4"
+                    Padding="12,4"
                     VerticalAlignment="Center">
-                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
                         <Ellipse
                             Width="6"
                             Height="6"

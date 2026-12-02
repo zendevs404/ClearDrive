@@ -8,7 +8,8 @@
     <CornerRadius x:Key="GlassSubCardCornerRadius">14</CornerRadius>
     <CornerRadius x:Key="GlassButtonCornerRadius">12</CornerRadius>
     <CornerRadius x:Key="GlassNavItemCornerRadius">12</CornerRadius>
-    <CornerRadius x:Key="GlassPillCornerRadius">999</CornerRadius>
+    <!-- Concrete half-height capsule radius: WinUI 3 does not clamp 999 like CSS border-radius -->
+    <CornerRadius x:Key="GlassPillCornerRadius">12</CornerRadius>
 
     <Thickness x:Key="GlassBorderThickness">1</Thickness>
     <Thickness x:Key="GlassCardDefaultPadding">20</Thickness>

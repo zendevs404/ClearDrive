@@ -54,8 +54,9 @@
             Background="{ThemeResource StatusNeutralBackgroundBrush}"
             BorderBrush="{ThemeResource StatusNeutralBorderBrush}"
             BorderThickness="1"
+            MinHeight="24"
             CornerRadius="{StaticResource GlassPillCornerRadius}"
-            Padding="10,4"
+            Padding="10,3"
             VerticalAlignment="Center"
             HorizontalAlignment="Left">
             <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">

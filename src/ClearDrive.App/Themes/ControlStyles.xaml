@@ -12,8 +12,9 @@
         <Setter Property="Background" Value="{ThemeResource GlassPillBrush}" />
         <Setter Property="BorderBrush" Value="{ThemeResource GlassBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="{StaticResource GlassPillCornerRadius}" />
-        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="MinHeight" Value="26" />
+        <Setter Property="CornerRadius" Value="13" />
+        <Setter Property="Padding" Value="12,4" />
     </Style>
 
     <!-- Primary Liquid Glass Accent Button (uses SolidColorBrush for WinUI 3 Button BrushTransition compatibility) -->

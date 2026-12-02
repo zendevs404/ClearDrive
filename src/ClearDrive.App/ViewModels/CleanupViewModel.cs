@@ -679,8 +679,27 @@ public sealed partial class CleanupViewModel : ObservableObject, IDisposable
 
     private void SyncSessionFromStore()
     {
+        bool wasScanning = IsScanning;
         IsScanning = _scanSessionStore.IsScanning;
         UpdateCombinedErrorBanner();
+
+        if (IsScanning && !wasScanning)
+        {
+            if (_scanSessionStore.CurrentProgress is ScanProgress activeProgress)
+            {
+                OnScanProgressUpdated(this, activeProgress);
+            }
+            else
+            {
+                ProgressCurrentDrive = "Preparing...";
+                ProgressCurrentCategory = "Initializing approved targets...";
+                ProgressCurrentDirectory = "Validating safe boundaries...";
+                ProgressFilesInspectedText = "0";
+                ProgressCandidatesFoundText = "0";
+                ProgressCandidateBytesText = "0 B";
+                ProgressSkippedText = "0";
+            }
+        }
 
         ScanResult? result = _scanSessionStore.LastResult;
         HasScanResult = result is not null;
